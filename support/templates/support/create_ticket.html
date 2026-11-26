@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Ticket</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'support/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'profile' %}">Support<span>Desk</span></a>
+        <nav>
+            <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+            <a class="nav-link active" href="{% url 'support:create_ticket' %}">New ticket</a>
+            <a class="nav-link" href="{% url 'support:my_tickets' %}">My tickets</a>
+        </nav>
+    </header>
+    <main class="page-shell narrow-shell">
+        <a class="back-link" href="{% url 'profile' %}">← Back to profile</a>
+        <section class="page-heading form-heading">
+            <p class="eyebrow">SUPPORT REQUEST</p>
+            <h1>Create a ticket</h1>
+            <p class="subtitle">Describe your issue and our support team will get back to you.</p>
+        </section>
+        <section class="form-card">
+            <form method="post" class="ticket-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="primary-button">Submit ticket <span>→</span></button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

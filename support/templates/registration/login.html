@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'support/styles.css' %}">
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-card">
+            <a class="brand auth-brand" href="{% url 'login' %}">Support<span>Desk</span></a>
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1>Sign in to your account</h1>
+            <p class="subtitle">Access your support tickets and conversations.</p>
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button type="submit" class="primary-button">Sign in</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

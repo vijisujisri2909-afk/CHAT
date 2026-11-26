@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ticket.subject }}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'support/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'profile' %}">Support<span>Desk</span></a>
+        <nav><a class="nav-link" href="{% url 'profile' %}">Profile</a><a class="nav-link" href="{% url 'support:my_tickets' %}">My tickets</a></nav>
+    </header>
+    <main class="page-shell">
+        <a class="back-link" href="{% url 'support:my_tickets' %}">← Back to my tickets</a>
+        <div class="ticket-layout">
+            <section>
+                <div class="ticket-hero">
+                    <div><p class="eyebrow">TICKET #{{ ticket.id }}</p><h1>{{ ticket.subject }}</h1></div>
+                    <span class="status-pill status-{{ ticket.status|lower|cut:' ' }}">{{ ticket.get_status_display }}</span>
+                </div>
+                <div class="content-card description-card"><p class="eyebrow">DESCRIPTION</p><p class="ticket-description">{{ ticket.description }}</p><p class="muted">Opened by {{ ticket.user }}</p></div>
+                <div class="content-card"><div class="card-header"><div><p class="eyebrow">CONVERSATION</p><h2>Messages</h2></div><span class="message-count">{{ messages|length }}</span></div>
+                    <div class="messages-list">{% for message in messages %}<article class="message"><div class="message-avatar">{{ message.user.username|first|upper }}</div><div><div class="message-meta"><strong>{{ message.user }}</strong><span>Support conversation</span></div><p>{{ message.content }}</p></div></article>{% empty %}<p class="empty-state">No messages yet. Start the conversation below.</p>{% endfor %}</div>
+                </div>
+            </section>
+            <aside class="reply-card"><p class="eyebrow">REPLY</p><h2>Send a message</h2><p class="muted">Your message will be added to this ticket conversation.</p><form method="post" class="ticket-form">{% csrf_token %}{{ message_form.as_p }}<button type="submit" class="primary-button">Send message <span>→</span></button></form></aside>
+        </div>
+    </main>
+</body>
+</html>

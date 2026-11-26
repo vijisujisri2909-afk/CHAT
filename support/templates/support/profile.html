@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'support/styles.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'support:my_tickets' %}">Support<span>Desk</span></a>
+        <nav>
+            <a class="nav-link active" href="{% url 'profile' %}">Profile</a>
+            <a class="nav-link" href="{% url 'support:my_tickets' %}">My tickets</a>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="nav-link logout-button">Log out</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="page-heading">
+            <p class="eyebrow">ACCOUNT SETTINGS</p>
+            <h1>My profile</h1>
+            <p class="subtitle">Manage your support account details and assigned work.</p>
+        </section>
+
+        <section class="profile-card">
+            <div class="avatar">{{ user.username|first|upper }}</div>
+            <div>
+                <h2>{{ user.get_full_name|default:user.username }}</h2>
+                <p class="muted">@{{ user.username }}</p>
+            </div>
+        </section>
+
+        <section class="details-card">
+            <div class="card-header">
+                <div>
+                    <p class="eyebrow">PERSONAL INFORMATION</p>
+                    <h2>Account details</h2>
+                </div>
+                <span class="status-pill">Active account</span>
+            </div>
+            <div class="details-grid">
+                <div class="detail-item"><span>Username</span><strong>{{ user.username }}</strong></div>
+                <div class="detail-item"><span>Email</span><strong>{{ user.email|default:"Not provided" }}</strong></div>
+                <div class="detail-item"><span>First name</span><strong>{{ user.first_name|default:"Not provided" }}</strong></div>
+                <div class="detail-item"><span>Last name</span><strong>{{ user.last_name|default:"Not provided" }}</strong></div>
+                {% if user.staff_profile %}
+                    <div class="detail-item"><span>Department</span><strong>{{ user.staff_profile.department }}</strong></div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="action-grid">
+            <a class="action-card" href="{% url 'support:create_ticket' %}">
+                <span class="action-icon">＋</span>
+                <span><strong>Create a ticket</strong><small>Tell us how we can help</small></span>
+                <span class="arrow">→</span>
+            </a>
+            <a class="action-card" href="{% url 'support:my_tickets' %}">
+                <span class="action-icon">✓</span>
+                <span><strong>My assigned tickets</strong><small>View your current work queue</small></span>
+                <span class="arrow">→</span>
+            </a>
+        </section>
+    </main>
+</body>
+</html>

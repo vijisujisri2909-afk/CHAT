@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard</title>
+    {% load static %}<link rel="stylesheet" href="{% static 'support/styles.css' %}">
+</head>
+<body>
+    <header class="topbar"><a class="brand" href="{% url 'profile' %}">Support<span>Desk</span></a><nav><a class="nav-link" href="{% url 'profile' %}">Profile</a><a class="nav-link active" href="{% url 'support:staff_dashboard' %}">Staff queue</a><a class="nav-link" href="{% url 'support:my_tickets' %}">My tickets</a></nav></header>
+    <main class="page-shell"><section class="page-heading"><p class="eyebrow">STAFF WORKSPACE</p><h1>Ticket queue</h1><p class="subtitle">Review new requests and claim the tickets you’re ready to handle.</p></section>
+        <div class="queue-summary"><div><strong>{{ tickets|length }}</strong><span>unassigned tickets</span></div><span class="status-pill">Needs attention</span></div>
+        <section class="ticket-list">{% for ticket in tickets %}<article class="queue-card"><div class="queue-main"><span class="ticket-number">#{{ ticket.id }}</span><h2><a href="{% url 'support:ticket_detail' ticket.id %}">{{ ticket.subject }}</a></h2><p>{{ ticket.description|truncatewords:22 }}</p><span class="muted">Submitted by {{ ticket.user }}</span></div><a class="outline-button" href="{% url 'support:claim_ticket' ticket.id %}">Claim ticket <span>→</span></a></article>{% empty %}<div class="content-card empty-state"><h2>Queue is clear</h2><p>There are no unassigned tickets right now.</p></div>{% endfor %}</section>
+    </main>
+</body>
+</html>
